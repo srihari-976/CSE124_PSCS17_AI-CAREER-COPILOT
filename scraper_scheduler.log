@@ -1,0 +1,1053 @@
+2025-11-25 22:34:08,978 - INFO - Starting PGKRAM scraper scheduler...
+2025-11-25 22:34:08,979 - INFO - Starting scheduled scrape...
+2025-11-25 22:34:10,680 - INFO - Starting PGKRAM scraping...
+2025-11-25 22:34:20,476 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:34:26,533 - INFO - Ads closed
+2025-11-25 22:34:26,533 - INFO - Searching private jobs...
+2025-11-25 22:34:33,708 - INFO - Search completed for private
+2025-11-25 22:34:33,717 - WARNING - No jobs found for private
+2025-11-25 22:34:39,090 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:34:45,131 - INFO - Ads closed
+2025-11-25 22:34:45,131 - INFO - Searching government jobs...
+2025-11-25 22:34:48,219 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:34:50,315 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:34:50,320 - WARNING - No jobs found for government
+2025-11-25 22:34:50,320 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 22:34:52,488 - INFO - Saved 0 jobs to database
+2025-11-25 22:34:52,489 - INFO - Private jobs: added 0
+2025-11-25 22:34:52,489 - INFO - Government jobs: added 0
+2025-11-25 22:34:52,489 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 22:34:52,490 - INFO - Scheduled scrape completed successfully
+2025-11-25 22:39:52,491 - INFO - Starting scheduled scrape...
+2025-11-25 22:39:53,883 - INFO - Starting PGKRAM scraping...
+2025-11-25 22:40:06,237 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:40:12,293 - INFO - Ads closed
+2025-11-25 22:40:12,294 - INFO - Searching private jobs...
+2025-11-25 22:40:19,473 - INFO - Search completed for private
+2025-11-25 22:40:19,481 - WARNING - No jobs found for private
+2025-11-25 22:40:24,875 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:40:30,917 - INFO - Ads closed
+2025-11-25 22:40:30,918 - INFO - Searching government jobs...
+2025-11-25 22:40:34,067 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (66, 522). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="padding-right: 0px; display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:40:36,178 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (66, 522). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="padding-right: 0px; display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:40:36,183 - WARNING - No jobs found for government
+2025-11-25 22:40:36,183 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 22:40:38,383 - INFO - Saved 0 jobs to database
+2025-11-25 22:40:38,384 - INFO - Private jobs: added 0
+2025-11-25 22:40:38,385 - INFO - Government jobs: added 0
+2025-11-25 22:40:38,388 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 22:40:38,389 - INFO - Scheduled scrape completed successfully
+2025-11-25 22:45:38,392 - INFO - Starting scheduled scrape...
+2025-11-25 22:45:39,749 - INFO - Starting PGKRAM scraping...
+2025-11-25 22:45:49,319 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:45:55,376 - INFO - Ads closed
+2025-11-25 22:45:55,376 - INFO - Searching private jobs...
+2025-11-25 22:46:02,531 - INFO - Search completed for private
+2025-11-25 22:46:02,540 - WARNING - No jobs found for private
+2025-11-25 22:46:07,929 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:46:13,975 - INFO - Ads closed
+2025-11-25 22:46:13,975 - INFO - Searching government jobs...
+2025-11-25 22:46:17,165 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:46:19,284 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:46:19,289 - WARNING - No jobs found for government
+2025-11-25 22:46:19,289 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 22:46:21,464 - INFO - Saved 0 jobs to database
+2025-11-25 22:46:21,464 - INFO - Private jobs: added 0
+2025-11-25 22:46:21,465 - INFO - Government jobs: added 0
+2025-11-25 22:46:21,465 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 22:46:21,465 - INFO - Scheduled scrape completed successfully
+2025-11-25 22:51:21,467 - INFO - Starting scheduled scrape...
+2025-11-25 22:51:23,891 - INFO - Starting PGKRAM scraping...
+2025-11-25 22:51:38,514 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:51:44,562 - INFO - Ads closed
+2025-11-25 22:51:44,562 - INFO - Searching private jobs...
+2025-11-25 22:51:51,716 - INFO - Search completed for private
+2025-11-25 22:51:51,724 - WARNING - No jobs found for private
+2025-11-25 22:51:57,092 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:52:03,133 - INFO - Ads closed
+2025-11-25 22:52:03,133 - INFO - Searching government jobs...
+2025-11-25 22:52:06,277 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:52:08,338 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:52:08,343 - WARNING - No jobs found for government
+2025-11-25 22:52:08,343 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 22:52:10,481 - INFO - Saved 0 jobs to database
+2025-11-25 22:52:10,481 - INFO - Private jobs: added 0
+2025-11-25 22:52:10,481 - INFO - Government jobs: added 0
+2025-11-25 22:52:10,482 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 22:52:10,482 - INFO - Scheduled scrape completed successfully
+2025-11-25 22:57:10,484 - INFO - Starting scheduled scrape...
+2025-11-25 22:57:11,859 - INFO - Starting PGKRAM scraping...
+2025-11-25 22:57:20,191 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:57:26,263 - INFO - Ads closed
+2025-11-25 22:57:26,263 - INFO - Searching private jobs...
+2025-11-25 22:57:33,432 - INFO - Search completed for private
+2025-11-25 22:57:33,440 - WARNING - No jobs found for private
+2025-11-25 22:57:38,878 - INFO - Closing ads (clicking left side)...
+2025-11-25 22:57:44,920 - INFO - Ads closed
+2025-11-25 22:57:44,920 - INFO - Searching government jobs...
+2025-11-25 22:57:48,069 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:57:50,168 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 22:57:50,173 - WARNING - No jobs found for government
+2025-11-25 22:57:50,173 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 22:57:52,336 - INFO - Saved 0 jobs to database
+2025-11-25 22:57:52,336 - INFO - Private jobs: added 0
+2025-11-25 22:57:52,336 - INFO - Government jobs: added 0
+2025-11-25 22:57:52,337 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 22:57:52,337 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:02:52,339 - INFO - Starting scheduled scrape...
+2025-11-25 23:02:53,687 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:03:03,941 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:03:10,002 - INFO - Ads closed
+2025-11-25 23:03:10,002 - INFO - Searching private jobs...
+2025-11-25 23:03:17,154 - INFO - Search completed for private
+2025-11-25 23:03:17,162 - WARNING - No jobs found for private
+2025-11-25 23:03:22,527 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:03:28,565 - INFO - Ads closed
+2025-11-25 23:03:28,565 - INFO - Searching government jobs...
+2025-11-25 23:03:31,709 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:03:33,766 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:03:33,773 - WARNING - No jobs found for government
+2025-11-25 23:03:33,773 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:03:35,924 - INFO - Saved 0 jobs to database
+2025-11-25 23:03:35,924 - INFO - Private jobs: added 0
+2025-11-25 23:03:35,924 - INFO - Government jobs: added 0
+2025-11-25 23:03:35,925 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:03:35,925 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:08:35,927 - INFO - Starting scheduled scrape...
+2025-11-25 23:08:37,274 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:08:46,939 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:08:52,992 - INFO - Ads closed
+2025-11-25 23:08:52,992 - INFO - Searching private jobs...
+2025-11-25 23:09:00,152 - INFO - Search completed for private
+2025-11-25 23:09:00,159 - WARNING - No jobs found for private
+2025-11-25 23:09:05,530 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:09:11,571 - INFO - Ads closed
+2025-11-25 23:09:11,571 - INFO - Searching government jobs...
+2025-11-25 23:09:14,730 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:09:16,833 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:09:16,838 - WARNING - No jobs found for government
+2025-11-25 23:09:16,838 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:09:19,014 - INFO - Saved 0 jobs to database
+2025-11-25 23:09:19,014 - INFO - Private jobs: added 0
+2025-11-25 23:09:19,014 - INFO - Government jobs: added 0
+2025-11-25 23:09:19,015 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:09:19,015 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:14:19,016 - INFO - Starting scheduled scrape...
+2025-11-25 23:14:20,380 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:14:30,556 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:14:36,609 - INFO - Ads closed
+2025-11-25 23:14:36,609 - INFO - Searching private jobs...
+2025-11-25 23:14:43,771 - INFO - Search completed for private
+2025-11-25 23:14:43,772 - ERROR - Error extracting private jobs: Message: invalid session id: session deleted as the browser has closed the connection
+from disconnected: not connected to DevTools
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0c5d205
+	0x7ff6d0c82a8a
+	0x7ff6d0cfa476
+	0x7ff6d0d1b3d2
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:14:43,843 - ERROR - Scraping error: Message: invalid session id; For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#invalidsessionidexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c714e5
+	0x7ff6d0cba151
+	0x7ff6d0cf2a12
+	0x7ff6d0ced27c
+	0x7ff6d0cec46a
+	0x7ff6d0c3acb5
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0c3977b
+	0x7ff6d13045f8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:14:45,875 - INFO - Saved 0 jobs to database
+2025-11-25 23:14:45,876 - INFO - Private jobs: added 0
+2025-11-25 23:14:45,876 - INFO - Government jobs: added 0
+2025-11-25 23:14:45,876 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:14:45,876 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:19:45,878 - INFO - Starting scheduled scrape...
+2025-11-25 23:19:47,225 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:19:57,363 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:20:03,576 - INFO - Ads closed
+2025-11-25 23:20:03,576 - INFO - Searching private jobs...
+2025-11-25 23:20:10,740 - INFO - Search completed for private
+2025-11-25 23:20:10,748 - WARNING - No jobs found for private
+2025-11-25 23:20:16,097 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:20:22,142 - INFO - Ads closed
+2025-11-25 23:20:22,142 - INFO - Searching government jobs...
+2025-11-25 23:20:25,236 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:20:27,343 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:20:27,350 - WARNING - No jobs found for government
+2025-11-25 23:20:27,351 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:20:29,519 - INFO - Saved 0 jobs to database
+2025-11-25 23:20:29,519 - INFO - Private jobs: added 0
+2025-11-25 23:20:29,519 - INFO - Government jobs: added 0
+2025-11-25 23:20:29,520 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:20:29,520 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:25:29,522 - INFO - Starting scheduled scrape...
+2025-11-25 23:25:30,863 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:25:39,141 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:25:45,203 - INFO - Ads closed
+2025-11-25 23:25:45,204 - INFO - Searching private jobs...
+2025-11-25 23:25:52,393 - INFO - Search completed for private
+2025-11-25 23:25:52,402 - WARNING - No jobs found for private
+2025-11-25 23:25:57,772 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:26:03,818 - INFO - Ads closed
+2025-11-25 23:26:03,819 - INFO - Searching government jobs...
+2025-11-25 23:26:06,717 - ERROR - Error searching government: ('Connection aborted.', ConnectionResetError(10054, 'An existing connection was forcibly closed by the remote host', None, 10054, None))
+2025-11-25 23:26:10,794 - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7C7C0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/element
+2025-11-25 23:26:14,879 - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7E580>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/element
+2025-11-25 23:26:18,949 - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7E7A0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/element
+2025-11-25 23:26:23,019 - ERROR - Fallback search failed: HTTPConnectionPool(host='localhost', port=53778): Max retries exceeded with url: /session/40f4a89a4e6717e7e903a55cda194eb5/element (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7E9C0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-11-25 23:26:27,083 - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7ECF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/elements
+2025-11-25 23:26:31,187 - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7EF10>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/elements
+2025-11-25 23:26:35,249 - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7F240>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5/elements
+2025-11-25 23:26:39,310 - ERROR - Error extracting government jobs: HTTPConnectionPool(host='localhost', port=53778): Max retries exceeded with url: /session/40f4a89a4e6717e7e903a55cda194eb5/elements (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7F570>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it'))
+2025-11-25 23:26:39,311 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:26:43,378 - WARNING - Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7F9B0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5
+2025-11-25 23:26:47,471 - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7FBD0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5
+2025-11-25 23:26:51,556 - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'NewConnectionError('<urllib3.connection.HTTPConnection object at 0x0000020A11C7FDF0>: Failed to establish a new connection: [WinError 10061] No connection could be made because the target machine actively refused it')': /session/40f4a89a4e6717e7e903a55cda194eb5
+2025-11-25 23:26:55,636 - INFO - Saved 0 jobs to database
+2025-11-25 23:26:55,636 - INFO - Private jobs: added 0
+2025-11-25 23:26:55,636 - INFO - Government jobs: added 0
+2025-11-25 23:26:55,637 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:26:55,637 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:31:55,639 - INFO - Starting scheduled scrape...
+2025-11-25 23:31:56,997 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:32:07,361 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:32:13,406 - INFO - Ads closed
+2025-11-25 23:32:13,407 - INFO - Searching private jobs...
+2025-11-25 23:32:20,583 - INFO - Search completed for private
+2025-11-25 23:32:20,592 - WARNING - No jobs found for private
+2025-11-25 23:32:26,059 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:32:32,106 - INFO - Ads closed
+2025-11-25 23:32:32,106 - INFO - Searching government jobs...
+2025-11-25 23:32:39,241 - INFO - Search completed for government
+2025-11-25 23:32:39,247 - WARNING - No jobs found for government
+2025-11-25 23:32:39,247 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:32:41,359 - INFO - Saved 0 jobs to database
+2025-11-25 23:32:41,359 - INFO - Private jobs: added 0
+2025-11-25 23:32:41,359 - INFO - Government jobs: added 0
+2025-11-25 23:32:41,360 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:32:41,360 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:37:41,361 - INFO - Starting scheduled scrape...
+2025-11-25 23:37:42,726 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:37:52,089 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:37:58,162 - INFO - Ads closed
+2025-11-25 23:37:58,163 - INFO - Searching private jobs...
+2025-11-25 23:38:05,325 - INFO - Search completed for private
+2025-11-25 23:38:05,334 - WARNING - No jobs found for private
+2025-11-25 23:38:10,710 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:38:16,749 - INFO - Ads closed
+2025-11-25 23:38:16,749 - INFO - Searching government jobs...
+2025-11-25 23:38:19,837 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:38:21,944 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:38:21,949 - WARNING - No jobs found for government
+2025-11-25 23:38:21,949 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:38:24,121 - INFO - Saved 0 jobs to database
+2025-11-25 23:38:24,122 - INFO - Private jobs: added 0
+2025-11-25 23:38:24,122 - INFO - Government jobs: added 0
+2025-11-25 23:38:24,122 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:38:24,123 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:43:24,124 - INFO - Starting scheduled scrape...
+2025-11-25 23:43:25,471 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:43:34,935 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:43:40,992 - INFO - Ads closed
+2025-11-25 23:43:40,993 - INFO - Searching private jobs...
+2025-11-25 23:43:48,186 - INFO - Search completed for private
+2025-11-25 23:43:48,196 - WARNING - No jobs found for private
+2025-11-25 23:43:53,589 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:43:59,633 - INFO - Ads closed
+2025-11-25 23:43:59,633 - INFO - Searching government jobs...
+2025-11-25 23:44:02,801 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:44:04,856 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:44:04,861 - WARNING - No jobs found for government
+2025-11-25 23:44:04,861 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:44:07,030 - INFO - Saved 0 jobs to database
+2025-11-25 23:44:07,030 - INFO - Private jobs: added 0
+2025-11-25 23:44:07,030 - INFO - Government jobs: added 0
+2025-11-25 23:44:07,031 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:44:07,031 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:49:07,032 - INFO - Starting scheduled scrape...
+2025-11-25 23:49:08,377 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:49:17,913 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:49:23,978 - INFO - Ads closed
+2025-11-25 23:49:23,978 - INFO - Searching private jobs...
+2025-11-25 23:49:31,156 - INFO - Search completed for private
+2025-11-25 23:49:31,165 - WARNING - No jobs found for private
+2025-11-25 23:49:36,541 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:49:42,588 - INFO - Ads closed
+2025-11-25 23:49:42,588 - INFO - Searching government jobs...
+2025-11-25 23:49:45,751 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:49:47,901 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:49:47,906 - WARNING - No jobs found for government
+2025-11-25 23:49:47,906 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:49:50,077 - INFO - Saved 0 jobs to database
+2025-11-25 23:49:50,077 - INFO - Private jobs: added 0
+2025-11-25 23:49:50,077 - INFO - Government jobs: added 0
+2025-11-25 23:49:50,078 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:49:50,078 - INFO - Scheduled scrape completed successfully
+2025-11-25 23:54:50,080 - INFO - Starting scheduled scrape...
+2025-11-25 23:54:52,099 - INFO - Starting PGKRAM scraping...
+2025-11-25 23:55:03,117 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:55:09,175 - INFO - Ads closed
+2025-11-25 23:55:09,176 - INFO - Searching private jobs...
+2025-11-25 23:55:16,351 - INFO - Search completed for private
+2025-11-25 23:55:16,360 - WARNING - No jobs found for private
+2025-11-25 23:55:21,783 - INFO - Closing ads (clicking left side)...
+2025-11-25 23:55:27,830 - INFO - Ads closed
+2025-11-25 23:55:27,830 - INFO - Searching government jobs...
+2025-11-25 23:55:30,992 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:55:33,051 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-25 23:55:33,056 - WARNING - No jobs found for government
+2025-11-25 23:55:33,056 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 23:55:35,261 - INFO - Saved 0 jobs to database
+2025-11-25 23:55:35,261 - INFO - Private jobs: added 0
+2025-11-25 23:55:35,261 - INFO - Government jobs: added 0
+2025-11-25 23:55:35,262 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-25 23:55:35,262 - INFO - Scheduled scrape completed successfully
+2025-11-26 00:00:35,264 - INFO - Starting scheduled scrape...
+2025-11-26 00:00:36,602 - INFO - Starting PGKRAM scraping...
+2025-11-26 00:00:44,603 - INFO - Closing ads (clicking left side)...
+2025-11-26 00:00:50,665 - INFO - Ads closed
+2025-11-26 00:00:50,665 - INFO - Searching private jobs...
+2025-11-26 00:00:57,863 - INFO - Search completed for private
+2025-11-26 00:00:57,872 - WARNING - No jobs found for private
+2025-11-26 00:01:03,268 - INFO - Closing ads (clicking left side)...
+2025-11-26 00:01:09,317 - INFO - Ads closed
+2025-11-26 00:01:09,317 - INFO - Searching government jobs...
+2025-11-26 00:01:12,404 - ERROR - Error searching government: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-26 00:01:14,454 - ERROR - Fallback search failed: Message: element click intercepted: Element <button aria-label="Search available jobs" class="btn btn-primary btn-primary2" style="z-index: 0;">...</button> is not clickable at point (230, 439). Other element would receive the click: <div class="modal fade show" id="exampleSocialModal" role="dialog" aria-labelledby="exampleSocialModalLabel" aria-modal="true" style="display: block;">...</div>
+  (Session info: chrome=142.0.7444.176); For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#elementclickinterceptedexception
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	0x7ff6d118a235
+	0x7ff6d0ee2630
+	0x7ff6d0c716dd
+	0x7ff6d0cd24c9
+	0x7ff6d0ccfe4e
+	0x7ff6d0cccd71
+	0x7ff6d0ccbc10
+	0x7ff6d0cbd3a8
+	0x7ff6d0cf2b0a
+	0x7ff6d0cbcc36
+	0x7ff6d0d1baba
+	0x7ff6d0cbb0ed
+	0x7ff6d0cbbf63
+	0x7ff6d11b5d60
+	0x7ff6d11afe8a
+	0x7ff6d11d1005
+	0x7ff6d0efd71e
+	0x7ff6d0f04e1f
+	0x7ff6d0eeb7c4
+	0x7ff6d0eeb97f
+	0x7ff6d0ed18e8
+	0x7ff868f8e8d7
+	0x7ff869d4c53c
+
+2025-11-26 00:01:14,459 - WARNING - No jobs found for government
+2025-11-26 00:01:14,459 - INFO - Scraping completed: 0 private, 0 government
+2025-11-26 00:01:16,607 - INFO - Saved 0 jobs to database
+2025-11-26 00:01:16,607 - INFO - Private jobs: added 0
+2025-11-26 00:01:16,607 - INFO - Government jobs: added 0
+2025-11-26 00:01:16,608 - INFO - Data saved to backend/json/pgkram_jobs_clean.json
+2025-11-26 00:01:16,608 - INFO - Scheduled scrape completed successfully

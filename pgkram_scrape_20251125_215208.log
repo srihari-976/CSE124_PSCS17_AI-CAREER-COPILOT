@@ -1,0 +1,16 @@
+2025-11-25 21:52:09,838 - INFO - Starting PGKRAM scraping...
+2025-11-25 21:52:20,041 - INFO - Closing ads...
+2025-11-25 21:52:26,104 - INFO - Ads closed
+2025-11-25 21:52:26,105 - INFO - Searching private jobs...
+2025-11-25 21:52:33,249 - INFO - Search completed for private
+2025-11-25 21:52:33,258 - WARNING - No jobs found for private
+2025-11-25 21:52:36,644 - INFO - Closing ads...
+2025-11-25 21:52:42,684 - INFO - Ads closed
+2025-11-25 21:52:42,684 - INFO - Searching government jobs...
+2025-11-25 21:52:49,794 - INFO - Search completed for government
+2025-11-25 21:52:49,799 - WARNING - No jobs found for government
+2025-11-25 21:52:49,800 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 21:52:51,961 - INFO - Saved 0 jobs to database
+2025-11-25 21:52:51,961 - INFO - Private jobs: added 0
+2025-11-25 21:52:51,961 - INFO - Government jobs: added 0
+2025-11-25 21:52:51,962 - INFO - Data saved to backend/json/pgkram_jobs_clean.json

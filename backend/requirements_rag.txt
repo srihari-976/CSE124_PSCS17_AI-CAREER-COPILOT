@@ -1,0 +1,12 @@
+# RAG Agent Dependencies
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+duckduckgo-search>=4.0.0
+langchain>=0.1.0
+langchain-community>=0.0.10
+
+# Existing dependencies (keep these)
+fastapi
+uvicorn
+pydantic
+python-multipart

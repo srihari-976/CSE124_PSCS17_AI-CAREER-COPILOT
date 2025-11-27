@@ -1,0 +1,16 @@
+2025-11-25 21:50:59,440 - INFO - Starting PGKRAM scraping...
+2025-11-25 21:51:09,432 - INFO - Closing ads...
+2025-11-25 21:51:15,492 - INFO - Ads closed
+2025-11-25 21:51:15,492 - INFO - Searching private jobs...
+2025-11-25 21:51:22,629 - INFO - Search completed for private
+2025-11-25 21:51:22,637 - WARNING - No jobs found for private
+2025-11-25 21:51:26,128 - INFO - Closing ads...
+2025-11-25 21:51:32,169 - INFO - Ads closed
+2025-11-25 21:51:32,169 - INFO - Searching government jobs...
+2025-11-25 21:51:39,273 - INFO - Search completed for government
+2025-11-25 21:51:39,278 - WARNING - No jobs found for government
+2025-11-25 21:51:39,278 - INFO - Scraping completed: 0 private, 0 government
+2025-11-25 21:51:41,425 - INFO - Saved 0 jobs to database
+2025-11-25 21:51:41,425 - INFO - Private jobs: added 0
+2025-11-25 21:51:41,426 - INFO - Government jobs: added 0
+2025-11-25 21:51:41,426 - ERROR - Error saving data: [Errno 2] No such file or directory: 'json/pgkram_jobs_clean.json'
