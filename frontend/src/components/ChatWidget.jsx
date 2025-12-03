@@ -18,8 +18,17 @@ const ChatWidget = forwardRef((props, ref) => {
   const [language, setLanguage] = useState('EN');
   const [isListening, setIsListening] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [sessionId, setSessionId] = useState(null);
 
   const languages = { EN: 'English', HI: 'हिंदी', PA: 'ਪੰਜਾਬੀ' };
+
+  // Generate session ID on mount
+  React.useEffect(() => {
+    if (!sessionId) {
+      const newSessionId = `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      setSessionId(newSessionId);
+    }
+  }, []);
 
   const handleSend = async (message = input) => {
     if (!message.trim() || isLoading) return;
@@ -30,22 +39,31 @@ const ChatWidget = forwardRef((props, ref) => {
     setIsLoading(true);
 
     try {
-      // Use RAG endpoint for intelligent responses
+      // Use RAG endpoint for intelligent responses with session tracking
       const response = await fetch('http://localhost:8000/api/chat/rag', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query: message })
+        body: JSON.stringify({
+          query: message,
+          session_id: sessionId
+        })
       });
 
       const data = await response.json();
 
       if (data && data.response) {
+        // Update session ID if server provided a new one
+        if (data.session_id && data.session_id !== sessionId) {
+          setSessionId(data.session_id);
+        }
+
         const botMessage = {
           type: 'bot',
           content: data.response,
           source: 'JobSphere AI',
           searchType: data.search_type,
-          sources: data.sources || []
+          sources: data.sources || [],
+          biasWarning: data.bias_warning
         };
 
         setMessages(prev => [...prev, botMessage, {
@@ -200,6 +218,11 @@ const ChatWidget = forwardRef((props, ref) => {
                                 </span>
                               )}
                             </div>
+                            {msg.biasWarning && (
+                              <div className="mt-2 p-2 bg-yellow-50 border border-yellow-200 rounded text-xs text-yellow-800">
+                                ⚠️ {msg.biasWarning}
+                              </div>
+                            )}
                             {msg.sources && msg.sources.length > 0 && (
                               <div className="mt-2 pt-2 border-t border-gray-200">
                                 <p className="text-xs text-gray-600 mb-1">📚 Sources ({msg.sources.length}):</p>

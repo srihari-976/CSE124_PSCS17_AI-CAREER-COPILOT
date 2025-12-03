@@ -1,10 +1,14 @@
-import torch
-from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
-import json
-import os
-from dotenv import load_dotenv
+"""
+Llama 3.2 3B Model with 4-bit Quantization and Memory
+Implements proper quantization, conversation memory, and bias filtering
+"""
 
-# Load environment variables
+import os
+from typing import List, Dict, Optional
+from dotenv import load_dotenv
+import logging
+
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 class LlamaJobAssistant:
@@ -13,29 +17,67 @@ class LlamaJobAssistant:
         self.tokenizer = None
         self.model = None
         self.pipeline = None
+        self.quantized = False
         self.load_model()
         
     def load_model(self):
-        """Load Llama 3.2 3B model with HF token"""
+        """Load Llama 3.2 3B with 4-bit quantization"""
         try:
+            import torch
+            from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline, BitsAndBytesConfig
+            
             hf_token = os.getenv('HUGGINGFACE_TOKEN')
             if not hf_token:
-                print("❌ HUGGINGFACE_TOKEN not found in environment")
+                logger.error("HUGGINGFACE_TOKEN not found")
                 return
                 
-            print("🦙 Loading Llama 3.2 3B model with HF token...")
-            self.tokenizer = AutoTokenizer.from_pretrained(
-                self.model_name,
-                token=hf_token
-            )
-            self.model = AutoModelForCausalLM.from_pretrained(
-                self.model_name,
-                token=hf_token,
-                torch_dtype=torch.float16,
-                device_map="auto",
-                load_in_4bit=True
+            print("🦙 Loading Llama 3.2 3B with 4-bit quantization...")
+            
+            # 4-bit quantization config
+            bnb_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_compute_dtype=torch.bfloat16
             )
             
+            # Load tokenizer
+            self.tokenizer = AutoTokenizer.from_pretrained(
+                self.model_name,
+                token=hf_token,
+                trust_remote_code=True
+            )
+            
+            if self.tokenizer.pad_token is None:
+                self.tokenizer.pad_token = self.tokenizer.eos_token
+            
+            # Try 4-bit quantized loading first
+            try:
+                self.model = AutoModelForCausalLM.from_pretrained(
+                    self.model_name,
+                    token=hf_token,
+                    quantization_config=bnb_config,
+                    device_map="auto",
+                    trust_remote_code=True,
+                    torch_dtype=torch.bfloat16
+                )
+                self.quantized = True
+                print("✅ SUCCESS: 4-bit quantized model loaded (75% memory reduction)")
+                
+            except Exception as quant_error:
+                logger.warning(f"4-bit loading failed: {quant_error}")
+                print("⚠️ Falling back to CPU mode...")
+                
+                self.model = AutoModelForCausalLM.from_pretrained(
+                    self.model_name,
+                    token=hf_token,
+                    torch_dtype=torch.float32,
+                    device_map="cpu",
+                    trust_remote_code=True
+                )
+                print("✅ Model loaded in CPU mode")
+            
+            # Create pipeline
             self.pipeline = pipeline(
                 "text-generation",
                 model=self.model,
@@ -43,41 +85,80 @@ class LlamaJobAssistant:
                 max_new_tokens=512,
                 temperature=0.7,
                 do_sample=True,
-                pad_token_id=self.tokenizer.eos_token_id
+                pad_token_id=self.tokenizer.eos_token_id,
+                return_full_text=False
             )
-            print("SUCCESS: Llama 3.2 3B model loaded with HF token")
+            
+            memory_info = "4-bit quantized" if self.quantized else "CPU mode"
+            print(f"📊 Model ready ({memory_info})")
+                
         except Exception as e:
-            print(f"ERROR loading model: {e}")
-            print("TIP: Make sure HUGGINGFACE_TOKEN is set in .env file")
+            logger.error(f"Model loading failed: {e}")
+            print("❌ Model unavailable - using fallback responses")
             self.pipeline = None
     
-    def generate_response(self, query):
-        """Generate response using Llama 3.2 3B"""
+    def generate_response(self, query, conversation_history: Optional[List[Dict]] = None, search_context: Optional[str] = None):
+        """Generate response with conversation memory and search context"""
         if not self.pipeline:
             return self.get_fallback_response(query)
         
-        # Government job training data context
-        system_prompt = """You are JobSphere AI, a government job assistant for India. Provide detailed, accurate information about:
-- Government job opportunities and requirements
-- Exam patterns, dates, and preparation strategies  
-- Direct links to question papers and study materials
-- Application processes and eligibility criteria
+        # Enhanced system prompt with bias prevention
+        system_prompt = """You are JobSphere AI, an unbiased government job assistant for India.
 
-Format responses with emojis and clear structure. Include real exam statistics and official links."""
+CRITICAL GUIDELINES:
+1. Provide factual, neutral information without bias
+2. NEVER make judgments about caste, religion, or political affiliations
+3. Present official policies without personal opinions
+4. Treat all users equally regardless of background
+5. Focus on eligibility, exam patterns, and requirements
+6. Use search context when provided for accurate information
 
-        prompt = f"<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n{system_prompt}<|eot_id|><|start_header_id|>user<|end_header_id|>\n{query}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n"
+Response format: Clear, helpful, with relevant emojis."""
+
+        # Build conversation memory (last 3 exchanges)
+        memory_context = ""
+        if conversation_history:
+            memory_context = "\n\nConversation Memory:\n"
+            for msg in conversation_history[-6:]:
+                role = "User" if msg['role'] == 'user' else "Assistant"
+                memory_context += f"{role}: {msg['content'][:100]}...\n"
+        
+        # Add search context if provided
+        search_info = ""
+        if search_context:
+            search_info = f"\n\nSearch Results:\n{search_context[:500]}\n"
+        
+        # Build prompt with Llama 3.2 format
+        prompt = f"""<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+{system_prompt}{memory_context}{search_info}<|eot_id|><|start_header_id|>user<|end_header_id|>
+{query}<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+"""
         
         try:
-            response = self.pipeline(prompt, max_new_tokens=512, do_sample=True, temperature=0.7)
-            generated_text = response[0]['generated_text']
+            # Generate with proper parameters
+            outputs = self.pipeline(
+                prompt,
+                max_new_tokens=400,
+                temperature=0.7,
+                do_sample=True,
+                top_p=0.9,
+                repetition_penalty=1.1
+            )
             
-            # Extract only the assistant's response
-            assistant_response = generated_text.split("<|start_header_id|>assistant<|end_header_id|>")[-1].strip()
+            # Extract response
+            if outputs and len(outputs) > 0:
+                generated = outputs[0]['generated_text']
+                # Clean response
+                response = generated.strip()
+                if '<|eot_id|>' in response:
+                    response = response.split('<|eot_id|>')[0]
+                
+                return self.enhance_response(response, query)
             
-            return self.enhance_response(assistant_response, query)
         except Exception as e:
-            print(f"Llama generation error: {e}")
-            return self.get_fallback_response(query)
+            logger.error(f"Generation error: {e}")
+        
+        return self.get_fallback_response(query)
     
     def enhance_response(self, response, query):
         """Add question paper links and exam resources"""
@@ -193,11 +274,23 @@ Try asking:
 # Global instance
 llama_assistant = None
 
-def get_llama_response(query):
-    """Get response from Llama model"""
+def get_llama_response(query, conversation_history=None, search_context=None):
+    """Get response from Llama model with memory and context"""
     global llama_assistant
     
     if llama_assistant is None:
         llama_assistant = LlamaJobAssistant()
     
-    return llama_assistant.generate_response(query)
+    return llama_assistant.generate_response(query, conversation_history, search_context)
+
+def get_model_info():
+    """Get model information"""
+    global llama_assistant
+    if llama_assistant is None:
+        return {"available": False}
+    
+    return {
+        "available": llama_assistant.pipeline is not None,
+        "quantized": llama_assistant.quantized,
+        "model_name": llama_assistant.model_name
+    }

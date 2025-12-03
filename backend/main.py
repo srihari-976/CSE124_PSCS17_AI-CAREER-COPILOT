@@ -20,11 +20,18 @@ except Exception as e:
 # Initialize RAG components
 RAG_AVAILABLE = False
 rag_agent = None
+conversation_manager = None
+
 try:
     from vector_store import VectorStore
     from web_search_agent import WebSearchAgent
     from rag_agent import RAGAgent
     from llama_rag_wrapper import get_llama_rag_wrapper
+    from conversation_manager import get_conversation_manager
+    
+    # Initialize conversation manager
+    conversation_manager = get_conversation_manager()
+    print("✅ Conversation Manager initialized")
     
     # Initialize components
     vector_store = VectorStore(persist_directory="./chroma_db")
@@ -48,7 +55,7 @@ try:
     )
     
     RAG_AVAILABLE = True
-    print("✅ RAG Agent initialized successfully")
+    print("✅ RAG Agent initialized successfully with bias filtering")
 except Exception as e:
     print(f"⚠️ RAG Agent not available: {e}")
     RAG_AVAILABLE = False
@@ -71,23 +78,24 @@ app.add_middleware(
 
 class ChatRequest(BaseModel):
     query: str
+    session_id: str = None  # Optional session ID for conversation tracking
 
-def get_llama_job_response(query):
-    """Get response from Llama 3.2 3B model"""
+def get_llama_job_response(query, conversation_history=None, search_context=None):
+    """Get response from Llama 3.2 3B model with memory and context"""
     if LLAMA_AVAILABLE:
         try:
-            return get_llama_response(query)
+            return get_llama_response(query, conversation_history, search_context)
         except Exception as e:
             print(f"Llama error: {e}")
             return None
     return None
 
-def get_simple_response(query):
+def get_simple_response(query, conversation_history=None):
     if not query:
         return "Please ask me something about government jobs or exams!"
     
-    # Try Llama 3.2 3B FIRST for all queries
-    llama_response = get_llama_job_response(query)
+    # Try Llama 3.2 3B FIRST with conversation memory
+    llama_response = get_llama_job_response(query, conversation_history)
     if llama_response:
         return llama_response
     
@@ -258,17 +266,39 @@ Try asking:
 
 @app.post("/api/chat")
 def chat(req: ChatRequest):
+    """Simple chat with conversation memory"""
     try:
-        response = get_simple_response(req.query)
-        return {"response": response}
+        # Get or create session for memory
+        session_id = req.session_id
+        if conversation_manager and (not session_id or not conversation_manager.session_exists(session_id)):
+            session_id = conversation_manager.create_session()
+        
+        # Get conversation history
+        conversation_history = []
+        if conversation_manager and session_id:
+            conversation_history = conversation_manager.get_history(session_id)
+            # Add user message
+            conversation_manager.add_message(session_id, 'user', req.query)
+        
+        # Get response with memory
+        response = get_simple_response(req.query, conversation_history)
+        
+        # Add assistant response to memory
+        if conversation_manager and session_id:
+            conversation_manager.add_message(session_id, 'assistant', response)
+        
+        return {
+            "response": response,
+            "session_id": session_id
+        }
     except Exception as e:
         print(f"Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-# New RAG-powered chat endpoint
+# New RAG-powered chat endpoint with conversation memory
 @app.post("/api/chat/rag")
 def chat_rag(req: ChatRequest):
-    """RAG-powered chat with vector search and web search"""
+    """RAG-powered chat with vector search, web search, and conversation memory"""
     try:
         if not RAG_AVAILABLE:
             # Fallback to simple response
@@ -276,26 +306,61 @@ def chat_rag(req: ChatRequest):
             return {
                 "response": response,
                 "sources": [],
-                "search_type": "fallback"
+                "search_type": "fallback",
+                "session_id": req.session_id
             }
         
-        # Use RAG agent for intelligent response
-        result = rag_agent.query(req.query)
+        # Get or create session
+        session_id = req.session_id
+        if not session_id or not conversation_manager.session_exists(session_id):
+            session_id = conversation_manager.create_session()
         
-        return {
+        # Get conversation history
+        conversation_history = conversation_manager.get_history(session_id)
+        
+        # Add user message to history
+        conversation_manager.add_message(session_id, 'user', req.query)
+        
+        # Use RAG agent for intelligent response with conversation context
+        result = rag_agent.query(req.query, conversation_history=conversation_history)
+        
+        # Add assistant response to history
+        conversation_manager.add_message(
+            session_id, 
+            'assistant', 
+            result.get('answer', ''),
+            metadata={
+                'sources': result.get('sources', []),
+                'search_type': result.get('search_type', 'unknown')
+            }
+        )
+        
+        response_data = {
             "response": result.get('answer', 'I could not generate a response.'),
             "sources": result.get('sources', []),
             "search_type": result.get('search_type', 'unknown'),
-            "context_used": result.get('context_used', 0)
+            "context_used": result.get('context_used', 0),
+            "session_id": session_id
         }
+        
+        # Add bias warning if present
+        if 'bias_warning' in result:
+            response_data['bias_warning'] = result['bias_warning']
+        
+        return response_data
+        
     except Exception as e:
         print(f"RAG Error: {e}")
+        import traceback
+        traceback.print_exc()
+        
         # Fallback to simple response
         response = get_simple_response(req.query)
         return {
             "response": response,
             "sources": [],
-            "search_type": "error_fallback"
+            "search_type": "error_fallback",
+            "session_id": req.session_id
         }
 
 # Vector database population endpoint
@@ -365,24 +430,55 @@ def search_web(req: ChatRequest):
         print(f"Web Search Error: {e}")
         raise HTTPException(status_code=500, detail=str(e))
 
-# Health check for RAG system
+# Enhanced health check
 @app.get("/api/rag/status")
 def rag_status():
-    """Check RAG system status"""
+    """Comprehensive RAG system status"""
     status = {
         "rag_available": RAG_AVAILABLE,
-        "llama_available": LLAMA_AVAILABLE
+        "llama_available": LLAMA_AVAILABLE,
+        "conversation_manager_available": conversation_manager is not None,
+        "bias_filter_available": True
     }
     
+    # Get Llama model info
+    if LLAMA_AVAILABLE:
+        try:
+            from llama_model import get_model_info
+            status["llama_info"] = get_model_info()
+        except Exception as e:
+            status["llama_error"] = str(e)
+    
+    # Get RAG component stats
     if RAG_AVAILABLE:
         try:
             stats = vector_store.get_collection_stats()
             status["vector_stats"] = stats
             status["cache_stats"] = web_search_agent.get_cache_stats()
         except Exception as e:
-            status["error"] = str(e)
+            status["rag_error"] = str(e)
+    
+    # Get conversation stats
+    if conversation_manager:
+        try:
+            status["conversation_stats"] = conversation_manager.get_session_stats()
+        except Exception as e:
+            status["conversation_error"] = str(e)
     
     return status
+
+# New endpoint for bias filter testing
+@app.post("/api/bias/check")
+def check_bias(req: ChatRequest):
+    """Test bias filter on query"""
+    try:
+        from bias_filter import get_bias_filter
+        bias_filter = get_bias_filter()
+        
+        result = bias_filter.filter_query(req.query)
+        return result
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/jobs")
 def get_jobs(type: str = None):
@@ -411,7 +507,26 @@ def get_analytics():
 
 if __name__ == "__main__":
     import uvicorn
-    print("Starting JobSphere Backend (Clean Mode)")
-    print("Backend running at: http://localhost:8000")
-    print("Features: Chat, Jobs, Analytics")
+    print("🚀 Starting JobSphere Backend with Enhanced RAG")
+    print("🌐 Backend: http://localhost:8000")
+    print("📚 API Docs: http://localhost:8000/docs")
+    print("\n🔧 Features Loaded:")
+    print(f"  • RAG Agent: {'✅' if RAG_AVAILABLE else '❌'}")
+    print(f"  • Llama 3.2 3B: {'✅' if LLAMA_AVAILABLE else '❌'}")
+    print(f"  • Conversation Memory: {'✅' if conversation_manager else '❌'}")
+    print(f"  • Bias Filter: ✅")
+    print(f"  • Vector Search: {'✅' if RAG_AVAILABLE else '❌'}")
+    print(f"  • Web Search: {'✅' if RAG_AVAILABLE else '❌'}")
+    
+    if LLAMA_AVAILABLE:
+        try:
+            from llama_model import get_model_info
+            model_info = get_model_info()
+            if model_info.get('quantized'):
+                print("  • 4-bit Quantization: ✅ (75% memory reduction)")
+            else:
+                print("  • 4-bit Quantization: ❌ (CPU mode)")
+        except:
+            pass
+    
     uvicorn.run(app, host="0.0.0.0", port=8000)

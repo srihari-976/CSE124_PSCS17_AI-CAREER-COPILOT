@@ -1,11 +1,13 @@
 """
 RAG (Retrieval-Augmented Generation) Agent
 Combines vector search, web search, and LLM for intelligent responses
+Supports conversation memory and bias mitigation
 """
 
 from typing import List, Dict, Any, Optional
 import logging
 import re
+from bias_filter import get_bias_filter
 
 logger = logging.getLogger(__name__)
 
@@ -18,20 +20,38 @@ class RAGAgent:
         self.vector_store = vector_store
         self.web_search_agent = web_search_agent
         self.llm_model = llm_model
-        logger.info("RAGAgent initialized")
+        self.bias_filter = get_bias_filter()
+        logger.info("RAGAgent initialized with bias filtering")
     
     def query(self, user_query: str, conversation_history: List[Dict] = None) -> Dict[str, Any]:
         """
-        Process user query through RAG pipeline
+        Process user query through RAG pipeline with bias filtering
+        
+        Args:
+            user_query: User's question
+            conversation_history: Previous conversation messages
         
         Returns:
             {
                 'answer': str,
                 'sources': List[Dict],
-                'search_type': str
+                'search_type': str,
+                'bias_warning': Optional[str]
             }
         """
         try:
+            # Filter query for bias
+            query_filter = self.bias_filter.filter_query(user_query)
+            
+            if not query_filter['allowed']:
+                logger.warning(f"Blocked biased query: {user_query[:50]}...")
+                return {
+                    'answer': self.bias_filter._get_neutral_response(user_query),
+                    'sources': [],
+                    'search_type': 'blocked',
+                    'bias_warning': query_filter['warning']
+                }
+            
             # Route query to appropriate search strategy
             search_type = self._route_query(user_query)
             
@@ -41,12 +61,28 @@ class RAGAgent:
             # Generate response using LLM
             answer = self._generate_response(user_query, context, conversation_history)
             
-            return {
-                'answer': answer,
+            # Filter response for bias
+            response_filter = self.bias_filter.filter_response(answer, user_query)
+            final_answer = response_filter['filtered_response']
+            
+            result = {
+                'answer': final_answer,
                 'sources': context.get('sources', []),
                 'search_type': search_type,
                 'context_used': len(context.get('sources', []))
             }
+            
+            # Add warning if query was flagged
+            if query_filter['warning']:
+                result['bias_warning'] = query_filter['warning']
+            
+            # Add warning if response was filtered
+            if response_filter['was_filtered']:
+                result['bias_warning'] = "Response was filtered to ensure neutrality."
+                logger.info(f"Filtered response for bias: {response_filter['removed_content']}")
+            
+            return result
+            
         except Exception as e:
             logger.error(f"RAG query failed: {e}")
             return {
@@ -137,70 +173,80 @@ class RAGAgent:
         return context
     
     def _generate_response(self, query: str, context: Dict, conversation_history: List[Dict] = None) -> str:
-        """Generate response using LLM with retrieved context"""
+        """Generate response using search → Llama flow"""
         try:
-            # Build prompt with context
-            prompt = self._build_prompt(query, context, conversation_history)
+            # Step 1: Prepare search context for Llama
+            search_context = self._format_search_context(context)
             
-            # Generate response using LLM
+            # Step 2: Use Llama with search context and conversation memory
             if self.llm_model:
                 try:
-                    response = self.llm_model.generate(prompt, max_tokens=500)
-                    return response
+                    from llama_model import get_llama_response
+                    response = get_llama_response(
+                        query, 
+                        conversation_history=conversation_history,
+                        search_context=search_context
+                    )
+                    if response:
+                        return response
                 except Exception as e:
-                    logger.error(f"LLM generation failed: {e}")
+                    logger.error(f"Llama generation failed: {e}")
             
-            # Fallback: Return context-based response
+            # Step 3: Fallback with context
             return self._fallback_response(query, context)
         
         except Exception as e:
             logger.error(f"Response generation failed: {e}")
-            return "I found some relevant information but couldn't generate a proper response. Please try rephrasing your question."
+            return "I found relevant information but couldn't generate a proper response. Please try rephrasing your question."
     
-    def _build_prompt(self, query: str, context: Dict, conversation_history: List[Dict] = None) -> str:
-        """Build prompt for LLM with context"""
-        # Format context sources
-        context_text = ""
-        for i, source in enumerate(context.get('sources', [])[:5], 1):
+    def _format_search_context(self, context: Dict) -> str:
+        """Format search results for Llama input"""
+        if not context.get('sources'):
+            return ""
+        
+        formatted_context = "Relevant Information Found:\n\n"
+        
+        for i, source in enumerate(context['sources'][:5], 1):
             if source['type'] == 'job':
-                context_text += f"\n[Source {i}] Job: {source['title']}\n{source['content']}\n"
+                formatted_context += f"{i}. JOB: {source['title']}\n{source['content'][:300]}\n\n"
             elif source['type'] == 'faq':
-                context_text += f"\n[Source {i}] FAQ: {source['content']}\n"
+                formatted_context += f"{i}. FAQ: {source['content'][:300]}\n\n"
             elif source['type'] == 'material':
-                context_text += f"\n[Source {i}] Study Material: {source['content']}\n"
+                formatted_context += f"{i}. STUDY MATERIAL: {source['content'][:300]}\n\n"
             elif source['type'] == 'web':
-                context_text += f"\n[Source {i}] Web: {source['title']}\n{source['content']}\n"
+                formatted_context += f"{i}. WEB: {source['title']}\n{source['content'][:300]}\n\n"
         
-        # Build prompt
-        prompt = f"""You are JobSphere AI, an intelligent assistant for government job seekers in India. 
-Answer the user's question based on the following context. Be helpful, accurate, and concise.
-
-Context:
-{context_text}
-
-User Question: {query}
-
-Assistant Response:"""
-        
-        return prompt
+        return formatted_context
     
     def _fallback_response(self, query: str, context: Dict) -> str:
-        """Generate fallback response when LLM is unavailable"""
+        """Enhanced fallback with search context"""
         sources = context.get('sources', [])
         
         if not sources:
-            return "I don't have specific information about that. Could you please rephrase your question or ask about specific government jobs, exam preparation, or application procedures?"
+            return """I don't have specific information about that. I can help with:
+
+🔍 Government job searches
+📚 Exam preparation guidance  
+📋 Application procedures
+📄 Document requirements
+🗓️ Important dates and deadlines
+
+Try asking: "Latest UPSC notifications" or "SSC exam preparation"""
         
-        # Create response from sources
-        response = "Based on the available information:\n\n"
+        # Enhanced response with search results
+        response = "📊 **Based on search results:**\n\n"
         
         for i, source in enumerate(sources[:3], 1):
             if source['type'] == 'job':
-                response += f"{i}. {source['title']}: {source['content'][:200]}...\n\n"
-            elif source['type'] in ['faq', 'material', 'web']:
-                response += f"{i}. {source['content'][:200]}...\n\n"
+                response += f"**{i}. {source['title']}**\n{source['content'][:250]}...\n\n"
+            elif source['type'] == 'faq':
+                response += f"**{i}. FAQ Answer:**\n{source['content'][:250]}...\n\n"
+            elif source['type'] == 'material':
+                response += f"**{i}. Study Resource:**\n{source['content'][:250]}...\n\n"
+            elif source['type'] == 'web':
+                response += f"**{i}. {source['title']}**\n{source['content'][:250]}...\n\n"
         
-        response += "Would you like more details about any of these?"
+        response += "💡 Need more specific information? Ask follow-up questions!"
         return response
     
     def _format_job_sources(self, results: List[Dict]) -> List[Dict]:

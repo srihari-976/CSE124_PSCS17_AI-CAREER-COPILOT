@@ -1,0 +1,26 @@
+# Quick Installation Commands
+# Copy and paste these commands one by one in your terminal
+
+# 1. Activate virtual environment
+venv\Scripts\Activate.ps1
+
+# 2. Upgrade pip
+python.exe -m pip install --upgrade pip
+
+# 3. Install PyTorch (CPU version - more stable)
+pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
+
+# 4. Install AI/ML packages
+pip install transformers accelerate
+
+# 5. Install RAG dependencies
+pip install chromadb sentence-transformers duckduckgo-search
+
+# 6. Install utilities
+pip install python-dotenv
+
+# 7. Verify installation
+python -c "import torch; import transformers; import chromadb; print('✅ All packages installed successfully!')"
+
+# 8. Start the backend
+py main.py
